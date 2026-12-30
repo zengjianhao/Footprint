@@ -73,38 +73,38 @@
   /* Spatial Obsidian Palette */
   --abyss: #000000;
   --ocean-deep: #070d18;
-  --obsidian-glass: rgba(9, 13, 22, 0.72);
-  --obsidian-glass-strong: rgba(11, 16, 27, 0.86);
-  --obsidian-elevated: rgba(16, 23, 38, 0.88);
-  --obsidian-rim: rgba(186, 222, 255, 0.13);
-  --obsidian-rim-bright: rgba(224, 242, 254, 0.22);
-  --obsidian-hairline: rgba(186, 222, 255, 0.08);
-  --obsidian-shadow: 0 24px 64px -18px rgba(0, 0, 0, 0.9);
+  --obsidian-glass: rgba(9, 13, 21, 0.84);
+  --obsidian-glass-strong: rgba(10, 14, 23, 0.91);
+  --obsidian-elevated: rgba(16, 22, 34, 0.9);
+  --obsidian-rim: rgba(245, 224, 186, 0.11);
+  --obsidian-rim-bright: rgba(255, 240, 212, 0.18);
+  --obsidian-hairline: rgba(245, 224, 186, 0.075);
+  --obsidian-shadow: 0 24px 64px -18px rgba(0, 0, 0, 0.92);
 
-  /* Accent: Atmospheric Ice Platinum */
-  --accent: #93c5fd;
-  --accent-bright: #e0f2fe;
-  --accent-ink: #f4f8fc;
-  --accent-soft: rgba(147, 197, 253, 0.13);
-  --accent-border: rgba(186, 222, 255, 0.28);
-  --accent-glow: rgba(147, 197, 253, 0.34);
+  /* Accent: Warm Champagne Gold */
+  --accent: #f5c97b;
+  --accent-bright: #fff4d8;
+  --accent-ink: #faf7f0;
+  --accent-soft: rgba(245, 201, 123, 0.13);
+  --accent-border: rgba(245, 201, 123, 0.28);
+  --accent-glow: rgba(245, 201, 123, 0.38);
 
-  /* Four-tier Cool-Tinted Ink Hierarchy */
-  --ink-primary: #f4f8fc;
-  --ink-secondary: #9fb0c7;
-  --ink-tertiary: #64768f;
-  --ink-muted: #425066;
+  /* Four-tier Ink Hierarchy */
+  --ink-primary: #f5f6fa;
+  --ink-secondary: #9faec4;
+  --ink-tertiary: #66758c;
+  --ink-muted: #455266;
 
   /* Interactive & HUD Surfaces */
-  --hud-bg: rgba(10, 15, 25, 0.78);
-  --hud-bg-hover: rgba(19, 28, 44, 0.9);
-  --hud-border: rgba(186, 222, 255, 0.13);
-  --hud-shadow: 0 12px 34px -8px rgba(0, 0, 0, 0.76);
-  --item-hover: rgba(186, 222, 255, 0.07);
-  --item-active: rgba(147, 197, 253, 0.13);
-  --divider: rgba(186, 222, 255, 0.08);
-  --tooltip-bg: rgba(9, 14, 24, 0.92);
-  --tooltip-fg: #f4f8fc;
+  --hud-bg: rgba(10, 14, 23, 0.82);
+  --hud-bg-hover: rgba(19, 26, 39, 0.92);
+  --hud-border: rgba(245, 224, 186, 0.11);
+  --hud-shadow: 0 12px 34px -8px rgba(0, 0, 0, 0.78);
+  --item-hover: rgba(245, 201, 123, 0.07);
+  --item-active: rgba(245, 201, 123, 0.13);
+  --divider: rgba(245, 224, 186, 0.075);
+  --tooltip-bg: rgba(9, 13, 22, 0.93);
+  --tooltip-fg: #f5f6fa;
 
   /* Typography */
   --font-display:
@@ -133,12 +133,12 @@
 }
 
 ::selection {
-  background: rgba(147, 197, 253, 0.24);
-  color: #f4f8fc;
+  background: rgba(245, 201, 123, 0.24);
+  color: #fffbf2;
 }
 
 :focus-visible {
-  outline: 2px solid rgba(147, 197, 253, 0.6);
+  outline: 2px solid rgba(245, 201, 123, 0.6);
   outline-offset: 2px;
 }
 

@@ -13,7 +13,7 @@ import './footprintSidebar.css'
 type CollectionPoolId = 'china' | 'japan'
 type CityViewMode = 'rank' | 'country'
 
-const TOP_CITIES_COUNT = 8
+const TOP_CITIES_COUNT = 10
 
 function plural(count: number, singular: string, pluralForm: string): string {
   return count === 1 ? singular : pluralForm
@@ -180,7 +180,7 @@ export function FootprintSidebar({
       {collapsed && (
         <button
           type="button"
-          className="sidebar-reopen-btn"
+          className={`sidebar-reopen-btn ${activeAtlasScope !== null ? 'is-atlas-open' : ''}`}
           onClick={() => onCollapsedChange(false)}
           aria-label="Expand sidebar"
           title="Expand sidebar ([)"
@@ -206,11 +206,20 @@ export function FootprintSidebar({
         </button>
       )}
 
+      {!collapsed && (
+        <div
+          className="fp-sidebar-backdrop"
+          aria-hidden="true"
+          onClick={() => onCollapsedChange(true)}
+        />
+      )}
+
       <aside
         className={`fp-sidebar ${collapsed ? 'is-collapsed' : ''}`}
         aria-label="Footprint Passport & Statistics"
         aria-hidden={collapsed}
       >
+        <div className="fp-sidebar__handle" aria-hidden="true" />
         <div className="fp-sidebar__scroll">
           {/* ==================== 1. SPATIAL OBSIDIAN PASSPORT HEADER ==================== */}
           <section className="passport-hero">
@@ -224,38 +233,8 @@ export function FootprintSidebar({
                   onClick={onResetOverview}
                   title="Reset globe view"
                 >
-                  <h1 className="passport-card__title">MY FOOTPRINT PASSPORT</h1>
-                  <div className="passport-card__sub">
-                    <svg width="13" height="9" viewBox="0 0 16 11" fill="none" aria-hidden="true">
-                      <rect
-                        x="0.75"
-                        y="0.75"
-                        width="14.5"
-                        height="9.5"
-                        rx="1.2"
-                        stroke="currentColor"
-                        strokeWidth="1.2"
-                      />
-                      <line
-                        x1="0.75"
-                        y1="5.5"
-                        x2="5.2"
-                        y2="5.5"
-                        stroke="currentColor"
-                        strokeWidth="1.2"
-                      />
-                      <line
-                        x1="10.8"
-                        y1="5.5"
-                        x2="15.25"
-                        y2="5.5"
-                        stroke="currentColor"
-                        strokeWidth="1.2"
-                      />
-                      <circle cx="8" cy="5.5" r="2.2" stroke="currentColor" strokeWidth="1.2" />
-                    </svg>
-                    <span>PASSPORT · PLACES · ATLAS</span>
-                  </div>
+                  <span className="passport-card__dot" aria-hidden="true" />
+                  <h1 className="passport-card__title">Footprint</h1>
                 </button>
 
                 <div className="passport-card__tools">
@@ -396,6 +375,9 @@ export function FootprintSidebar({
                           <div className="collection-row__left">
                             <CircularFlag countryCode={pool.alpha2} size={17} title={pool.label} />
                             <span className="collection-row__name">{pool.label}</span>
+                            <span className="collection-row__sep" aria-hidden="true">
+                              ·
+                            </span>
                             <span className="collection-row__unit">{pool.unitLabel}</span>
                           </div>
                           <div className="collection-row__right">
@@ -528,7 +510,7 @@ export function FootprintSidebar({
                     onClick={() => setShowAllCities((v) => !v)}
                   >
                     {showAllCities
-                      ? 'Show Top 8'
+                      ? `Show Top ${TOP_CITIES_COUNT}`
                       : `Show all ${sortedCities.length} cities`}
                   </button>
                 )}

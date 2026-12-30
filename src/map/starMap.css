@@ -136,6 +136,10 @@
   min-width: 0;
 }
 
+.star-card__title-wrap svg {
+  filter: saturate(0.76) brightness(0.92);
+}
+
 .star-card__glyph {
   width: 8px;
   height: 8px;

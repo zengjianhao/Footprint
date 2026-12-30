@@ -90,17 +90,17 @@ export async function saveAtlas2DPng({
     const pad = 64
     ctx.textBaseline = 'bottom'
     ctx.textAlign = 'left'
-    ctx.fillStyle = 'rgba(244, 248, 252, 0.94)'
+    ctx.fillStyle = 'rgba(250, 247, 240, 0.94)'
     ctx.font =
       '600 34px "Space Grotesk", "SF Pro Display", -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif'
     ctx.fillText(title, pad, pixelHeight - pad - 34)
 
-    ctx.fillStyle = 'rgba(159, 176, 199, 0.82)'
+    ctx.fillStyle = 'rgba(200, 193, 178, 0.78)'
     ctx.font = '500 23px "JetBrains Mono", "SF Mono", ui-monospace, Menlo, "PingFang SC", monospace'
     ctx.fillText(subtitle, pad, pixelHeight - pad)
 
     ctx.textAlign = 'right'
-    ctx.fillStyle = 'rgba(100, 118, 143, 0.85)'
+    ctx.fillStyle = 'rgba(245, 201, 123, 0.72)'
     ctx.font = '500 21px "JetBrains Mono", "SF Mono", ui-monospace, Menlo, monospace'
     ctx.fillText(`FOOTPRINT · ${dateStamp(new Date())}`, pixelWidth - pad, pixelHeight - pad)
 

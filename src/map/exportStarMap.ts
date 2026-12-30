@@ -186,29 +186,6 @@ function drawFilmGrain(ctx: CanvasRenderingContext2D, w: number, h: number): voi
   }
 }
 
-function drawBiometricGlyph(ctx: CanvasRenderingContext2D, x: number, y: number): void {
-  ctx.save()
-  ctx.strokeStyle = 'rgba(186, 184, 177, 0.8)'
-  ctx.lineWidth = 1.9
-  const w = 24
-  const h = 16
-  drawRoundedRectPath(ctx, x, y, w, h, 2.2)
-  ctx.stroke()
-
-  const midY = y + h / 2
-  ctx.beginPath()
-  ctx.moveTo(x, midY)
-  ctx.lineTo(x + 7.4, midY)
-  ctx.moveTo(x + w - 7.4, midY)
-  ctx.lineTo(x + w, midY)
-  ctx.stroke()
-
-  ctx.beginPath()
-  ctx.arc(x + w / 2, midY, 3.6, 0, Math.PI * 2)
-  ctx.stroke()
-  ctx.restore()
-}
-
 function drawSphereHero(
   ctx: CanvasRenderingContext2D,
   snapshot: StarMapSnapshot,
@@ -460,15 +437,15 @@ export async function renderFootprintPosterCanvas(
   ctx.fillRect(0, 0, W, H)
 
   const topRightGlow = ctx.createRadialGradient(
-    W * 0.9,
-    H * 0.05,
+    W * 0.88,
+    H * 0.06,
     10,
-    W * 0.9,
-    H * 0.05,
-    W * 0.9,
+    W * 0.88,
+    H * 0.06,
+    W * 0.86,
   )
-  topRightGlow.addColorStop(0, 'rgba(186, 184, 177, 0.14)')
-  topRightGlow.addColorStop(0.42, 'rgba(84, 85, 88, 0.08)')
+  topRightGlow.addColorStop(0, 'rgba(245, 201, 123, 0.09)')
+  topRightGlow.addColorStop(0.45, 'rgba(180, 148, 96, 0.035)')
   topRightGlow.addColorStop(1, 'rgba(9, 10, 13, 0)')
   ctx.fillStyle = topRightGlow
   ctx.fillRect(0, 0, W, H)
@@ -481,38 +458,34 @@ export async function renderFootprintPosterCanvas(
     H * 0.96,
     W * 0.72,
   )
-  bottomLeftGlow.addColorStop(0, 'rgba(244, 243, 238, 0.065)')
+  bottomLeftGlow.addColorStop(0, 'rgba(200, 193, 178, 0.055)')
   bottomLeftGlow.addColorStop(1, 'rgba(9, 10, 13, 0)')
   ctx.fillStyle = bottomLeftGlow
   ctx.fillRect(0, 0, W, H)
 
-  ctx.save()
-  ctx.globalAlpha = 0.045
-  ctx.strokeStyle = '#F4F3EE'
-  ctx.lineWidth = 2
-  for (let x = -H; x < W + H; x += 28) {
-    ctx.beginPath()
-    ctx.moveTo(x, 0)
-    ctx.lineTo(x + H * 0.42, H)
-    ctx.stroke()
-  }
-  ctx.restore()
-
   drawFilmGrain(ctx, W, H)
 
   ctx.save()
-  ctx.strokeStyle = 'rgba(244, 243, 238, 0.11)'
+  ctx.strokeStyle = 'rgba(245, 224, 186, 0.1)'
   ctx.lineWidth = 2
   ctx.strokeRect(1, 1, W - 2, H - 2)
   ctx.restore()
 
-  // ==================== 2. TOP BAR (FOOTPRINT + SCOPE BADGE) ====================
+  // ==================== 2. TOP BAR (• FOOTPRINT + SCOPE BADGE) ====================
   ctx.save()
-  ctx.fillStyle = '#F5F5F7'
-  ctx.font = `600 32px ${DISPLAY_FONT}`
+  ctx.beginPath()
+  ctx.arc(padX + 6, 98, 6, 0, Math.PI * 2)
+  ctx.fillStyle = '#F5C97B'
+  ctx.shadowColor = 'rgba(245, 201, 123, 0.5)'
+  ctx.shadowBlur = 14
+  ctx.fill()
+  ctx.shadowBlur = 0
+
+  ctx.fillStyle = '#FAF7F0'
+  ctx.font = `600 34px ${DISPLAY_FONT}`
   ctx.textBaseline = 'middle'
   ctx.textAlign = 'left'
-  ctx.fillText('Footprint', padX, 98)
+  ctx.fillText('Footprint', padX + 24, 98)
 
   const badgeText = focusLabel ? focusLabel : 'ALL-TIME'
   ctx.font = focusLabel ? `500 18px ${DISPLAY_FONT}` : `600 17px ${MONO_FONT}`
@@ -523,13 +496,13 @@ export async function renderFootprintPosterCanvas(
   const badgeY = 98 - badgeH / 2
 
   drawRoundedRectPath(ctx, badgeX, badgeY, badgeW, badgeH, 20)
-  ctx.fillStyle = 'rgba(255, 255, 255, 0.075)'
+  ctx.fillStyle = 'rgba(245, 201, 123, 0.08)'
   ctx.fill()
-  ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)'
+  ctx.strokeStyle = 'rgba(245, 201, 123, 0.22)'
   ctx.lineWidth = 1.5
   ctx.stroke()
 
-  ctx.fillStyle = '#E4E4E7'
+  ctx.fillStyle = '#F5E6C8'
   ctx.textAlign = 'center'
   ctx.fillText(badgeText, badgeX + badgeW / 2, 99)
   ctx.restore()
@@ -537,8 +510,8 @@ export async function renderFootprintPosterCanvas(
   // ==================== 3. HERO VISUAL (LIVE 3D OBSIDIAN EARTH OR ZOOMED VIEWPORT) ====================
   const countryCodes = dataset.visited.countriesMeta.map((c) => c.alpha2)
   const flagLayout = computeAdaptiveFlagLayout(countryCodes)
-  const dividerY = 988
-  const flagBottomY = 946
+  const dividerY = 1044
+  const flagBottomY = 1002
   const flagTopY =
     flagLayout.totalHeight > 0 ? flagBottomY - flagLayout.totalHeight : dividerY - 34
 
@@ -558,11 +531,11 @@ export async function renderFootprintPosterCanvas(
   if (sphereFitsInView) {
     const globeCx = W / 2
     const globeCy = heroTopBound + availHeroH / 2
-    const maxGlobeR = flagLayout.rows.length > 1 ? 280 : 296
-    const globeRadius = Math.min(maxGlobeR, Math.floor(availHeroH * 0.415))
+    const maxGlobeR = flagLayout.rows.length > 1 ? 300 : 322
+    const globeRadius = Math.min(maxGlobeR, Math.floor(availHeroH * 0.425))
     drawSphereHero(ctx, snapshot, globeCx, globeCy, globeRadius, heroTopBound, heroBottomBound)
   } else {
-    const frameH = Math.min(676, availHeroH - 20)
+    const frameH = Math.min(732, availHeroH - 20)
     const frameY = heroTopBound + Math.round((availHeroH - frameH) / 2)
     drawFramedMapHero(ctx, snapshot, padX, frameY, contentW, frameH)
   }
@@ -607,6 +580,7 @@ export async function renderFootprintPosterCanvas(
             ctx.beginPath()
             ctx.arc(cx, cy, r, 0, Math.PI * 2)
             ctx.clip()
+            ctx.filter = 'saturate(0.78) brightness(0.92)'
             ctx.drawImage(img, cx - r, cy - r, diameter, diameter)
             ctx.restore()
           }
@@ -642,9 +616,9 @@ export async function renderFootprintPosterCanvas(
     })
   }
 
-  // ==================== 5. PASSPORT TELEMETRY FOOTER ====================
+  // ==================== 5. CLEAN TELEMETRY FOOTER ====================
   ctx.save()
-  ctx.strokeStyle = 'rgba(255, 255, 255, 0.09)'
+  ctx.strokeStyle = 'rgba(245, 224, 186, 0.1)'
   ctx.lineWidth = 1.5
   ctx.beginPath()
   ctx.moveTo(padX, dividerY)
@@ -652,56 +626,31 @@ export async function renderFootprintPosterCanvas(
   ctx.stroke()
   ctx.restore()
 
-  // Biometric Passport Header (left) + Country count & Date stamp (right)
-  ctx.save()
-  ctx.textBaseline = 'alphabetic'
-  ctx.textAlign = 'left'
-  ctx.fillStyle = '#F5F5F7'
-  ctx.font = `600 32px ${DISPLAY_FONT}`
-  ctx.fillText('MY FOOTPRINT PASSPORT', padX, 1058)
-
-  drawBiometricGlyph(ctx, padX, 1078)
-  ctx.fillStyle = '#71717A'
-  ctx.font = `500 16px ${MONO_FONT}`
-  ctx.fillText('PASSPORT · PLACES · ATLAS', padX + 34, 1092)
-
-  const countryCount = dataset.stats.countries
-  const countryLabel = `${countryCount} ${countryCount === 1 ? 'COUNTRY' : 'COUNTRIES'}`
-  ctx.textAlign = 'right'
-  ctx.fillStyle = '#D4D4D8'
-  ctx.font = `600 18px ${MONO_FONT}`
-  ctx.fillText(countryLabel, W - padX, 1056)
-
-  ctx.fillStyle = '#52525B'
-  ctx.font = `500 16px ${MONO_FONT}`
-  ctx.fillText(dateStamp(new Date()), W - padX, 1092)
-  ctx.restore()
-
   // Telemetry Row 1: PLACES | CITIES | COUNTRIES
   const col1X = padX
   const col2X = 472
   const col3X = 824
-  const row1LabelY = 1172
-  const row1ValueY = 1254
+  const row1LabelY = 1114
+  const row1ValueY = 1196
 
   ctx.save()
   ctx.textAlign = 'left'
   ctx.textBaseline = 'alphabetic'
 
-  ctx.fillStyle = '#71717A'
+  ctx.fillStyle = '#7A8496'
   ctx.font = `500 17px ${MONO_FONT}`
   ctx.fillText('PLACES', col1X, row1LabelY)
   ctx.fillText('CITIES', col2X, row1LabelY)
   ctx.fillText('COUNTRIES', col3X, row1LabelY)
 
-  ctx.fillStyle = '#F5F5F7'
-  ctx.font = `700 76px ${DISPLAY_FONT}`
+  ctx.fillStyle = '#FAF7F0'
+  ctx.font = `700 78px ${DISPLAY_FONT}`
   ctx.fillText(dataset.stats.poisLocated.toLocaleString('en-US'), col1X, row1ValueY)
   ctx.fillText(String(dataset.stats.cities), col2X, row1ValueY)
   ctx.fillText(String(dataset.stats.countries), col3X, row1ValueY)
   ctx.restore()
 
-  // Telemetry Row 2: COLLECTIONS (CN / JP Admin-1 progress bars — 暂不含美国)
+  // Telemetry Row 2: COLLECTIONS (CN / JP Admin-1 progress bars)
   const colGap = 56
   const collections = [
     {
@@ -710,7 +659,7 @@ export async function renderFootprintPosterCanvas(
       sub: 'PROVINCES',
       count: dataset.stats.chinaProvinces,
       total: ADMIN_CATALOG.china.length,
-      barColor: '#E4E4E7',
+      barColor: '#F5C97B',
     },
     {
       alpha2: 'JP',
@@ -718,11 +667,11 @@ export async function renderFootprintPosterCanvas(
       sub: 'PREFECTURES',
       count: dataset.stats.japanPrefectures,
       total: ADMIN_CATALOG.japan.length,
-      barColor: '#94A3B8',
+      barColor: '#C8C1B2',
     },
   ]
   const cardW = (contentW - colGap * (collections.length - 1)) / collections.length
-  const row2TopY = 1344
+  const row2TopY = 1298
 
   collections.forEach((item, idx) => {
     const x = padX + idx * (cardW + colGap)
@@ -735,6 +684,7 @@ export async function renderFootprintPosterCanvas(
       ctx.beginPath()
       ctx.arc(x + flagSize / 2, row2TopY + flagSize / 2, flagSize / 2, 0, Math.PI * 2)
       ctx.clip()
+      ctx.filter = 'saturate(0.78) brightness(0.92)'
       ctx.drawImage(flagImg, x, row2TopY, flagSize, flagSize)
       ctx.restore()
     }
@@ -742,7 +692,7 @@ export async function renderFootprintPosterCanvas(
     ctx.save()
     ctx.textBaseline = 'middle'
     ctx.textAlign = 'left'
-    ctx.fillStyle = '#E4E4E7'
+    ctx.fillStyle = '#F2EFE8'
     ctx.font = `500 21px ${DISPLAY_FONT}`
     ctx.fillText(item.name, x + flagSize + 10, row2TopY + flagSize / 2 + 1)
 
@@ -752,23 +702,23 @@ export async function renderFootprintPosterCanvas(
     ctx.textAlign = 'right'
     ctx.font = `500 18px ${MONO_FONT}`
     const denomW = ctx.measureText(denomText).width
-    ctx.fillStyle = '#71717A'
+    ctx.fillStyle = '#7A8496'
     ctx.fillText(denomText, x + cardW, row2TopY + flagSize / 2 + 1)
 
-    ctx.fillStyle = '#F5F5F7'
+    ctx.fillStyle = '#FAF7F0'
     ctx.font = `600 20px ${MONO_FONT}`
     ctx.fillText(numText, x + cardW - denomW, row2TopY + flagSize / 2 + 1)
 
     // Progress bar track
     const barY = row2TopY + 42
-    const barH = 5
-    drawRoundedRectPath(ctx, x, barY, cardW, barH, 2.5)
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.08)'
+    const barH = 4.5
+    drawRoundedRectPath(ctx, x, barY, cardW, barH, 2.25)
+    ctx.fillStyle = 'rgba(255, 246, 224, 0.08)'
     ctx.fill()
 
     if (item.count > 0) {
       const fillW = Math.max(12, (cardW * Math.max(4, pct)) / 100)
-      drawRoundedRectPath(ctx, x, barY, fillW, barH, 2.5)
+      drawRoundedRectPath(ctx, x, barY, fillW, barH, 2.25)
       ctx.fillStyle = item.barColor
       ctx.fill()
     }
@@ -776,7 +726,7 @@ export async function renderFootprintPosterCanvas(
     // Monospace sub-label
     ctx.textAlign = 'left'
     ctx.textBaseline = 'alphabetic'
-    ctx.fillStyle = '#71717A'
+    ctx.fillStyle = '#7A8496'
     ctx.font = `500 13px ${MONO_FONT}`
     ctx.fillText(`${item.sub} · ${pct}%`, x, barY + 28)
     ctx.restore()
@@ -784,21 +734,21 @@ export async function renderFootprintPosterCanvas(
 
   // ==================== 6. BOTTOM SIGNATURE BAR ====================
   ctx.save()
-  const footY = 1528
-  const swatches = ['#E4E4E7', '#94A3B8']
+  const footY = 1522
+  const swatches = ['#F5C97B', '#C8C1B2']
   swatches.forEach((hex, idx) => {
     drawRoundedRectPath(ctx, padX + idx * 24, footY - 4, 18, 4, 2)
     ctx.fillStyle = hex
-    ctx.globalAlpha = 0.8
+    ctx.globalAlpha = 0.85
     ctx.fill()
   })
   ctx.globalAlpha = 1
 
-  ctx.fillStyle = '#52525B'
+  ctx.fillStyle = '#66758C'
   ctx.font = `500 15px ${MONO_FONT}`
   ctx.textAlign = 'right'
   ctx.textBaseline = 'middle'
-  ctx.fillText('FOOTPRINT', W - padX, footY - 2)
+  ctx.fillText(`FOOTPRINT · ${dateStamp(new Date())}`, W - padX, footY - 2)
   ctx.restore()
 
   return canvas
