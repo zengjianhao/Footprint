@@ -13,21 +13,14 @@ import type {
   PrefecturesCollection,
 } from './types'
 
-/**
- * 主图按固定范围拟合本土四岛（含北海道东部诸岛与伊豆诸岛北部）；
- * 冲绳与鹿儿岛的奄美群岛交给南西诸岛附图，东京的小笠原群岛等远岛不显示。
- */
 const MAIN_REGION: LonLatBounds = { west: 128.6, south: 30.2, east: 149, north: 45.7 }
-/** 南西诸岛附图覆盖的经纬度范围：八重山、宫古、冲绳本岛到奄美群岛（大东诸岛太小，不纳入） */
 const INSET_REGION: LonLatBounds = { west: 123, south: 24, east: 130.6, north: 28.7 }
-/** 岛屿细小，附图做得大一些以便点中 */
 const INSET_SIZE: InsetSize = { width: 260, height: 175, margin: 12, padding: 6, gap: 8 }
 
 function prefecturePropertiesOf(geometry: GeometryObject): PrefectureProperties | undefined {
   return geometry.properties as PrefectureProperties | undefined
 }
 
-/** 把生成的日本都道府县 TopoJSON 转成可直接渲染的模型 */
 export function buildJapan(topology: JapanTopology): JapanModel {
   const prefecturesObject = topology.objects.prefectures
   const collection: PrefectureFeatureCollection = feature(topology, prefecturesObject)
@@ -48,7 +41,6 @@ export function buildJapan(topology: JapanTopology): JapanModel {
     }
   })
 
-  // 都道府县之间用细线，海岸线用粗线
   const minor = mesh(topology, prefecturesObject, (a, b) => a !== b)
   const major = mesh(topology, prefecturesObject, (a, b) => a === b)
 

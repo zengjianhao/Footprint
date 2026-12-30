@@ -11,10 +11,8 @@ import type {
   WorldTopology,
 } from './types'
 
-/** 南极洲的 ISO 3166-1 数字编码：不渲染，也不参与投影拟合 */
 const ANTARCTICA_ID = '010'
 
-/** 把 world-atlas TopoJSON 转成可直接渲染的世界模型 */
 export function buildWorld(topology: WorldTopology): WorldModel {
   const countriesObject: CountriesCollection = {
     type: 'GeometryCollection',
@@ -37,7 +35,6 @@ export function buildWorld(topology: WorldTopology): WorldModel {
     }
   })
 
-  // 只取相邻国家之间的共享边界，一条路径画完，避免相邻填充重复描边
   const borders = mesh(topology, countriesObject, (a, b) => a !== b)
 
   return {

@@ -1,77 +1,38 @@
 # Footprint
 
-记录去过的国家和城市的可交互地图。
+由 Notion 驱动的个人黑曜石 3D 足迹地球，通过 GitHub Actions 自动同步并纯静态发布到 GitHub Pages（访问端零后端、零高德/谷歌地图 API 依赖）。
 
-## 开发
+## 产品与数据流
+
+- **唯一编辑入口在 Notion**：在 Notion `Map`（国家 + 城市）与 `POI`（地点名称 + 关联城市 + 标准 WGS-84 `坐标`）表里维护数据；新添加 POI 后由 AI 或手动填入 `lat, lng` 坐标即可，无需高德 / Google Maps API。
+- **纯只读增量同步**：运行 `npm run sync`（或 GitHub Actions 每 30 分钟自动触发）时，脚本只读拉取 Notion 两张表，直接解析 `坐标` 列中的 WGS-84 经纬度，不会回写或覆盖 Notion。
+- **无 POI 城市自动隐藏**：仅已拥有至少 1 个已定位 POI 的城市会在前端展示并点亮对应国家/行政区；计划中或尚无 POI 的城市不会提前显示。
+- **自动点亮行政区划**：所有已定位 POI 通过球面包含计算自动点亮对应的世界国家、中国 370 个地级市、日本 47 个都道府县与美国 51 个州。
+
+## 视图功能
+
+- **AirTrace 同脉左侧 Passport 仪表盘**：左侧黑曜石质感护照卡汇总总足迹、城市、国家与矢量圆形国旗，支持一键导出高清 PNG 或收起侧栏看纯全屏地球；下方展示**中国（34 省）/ 日本（47 都道府县）**一级行政区收集进度与可展开点亮清单，并集成城市榜与按国家分组视图。
+- **纯 3D 黑曜石足迹地球**：全缩放区间保持纯 `vertical-perspective` 球面投影，叠加立体球面光影、360° 冰蓝大气外晕、15° 球面经纬网与深空微星，支持左侧面板悬停高亮与点击飞跃。
+- **极速本地 + 按需细节底图**：`zoom < 6` 100% 本地秒出零远端瓦片，内置全球 176 国中文名及中/美/日连续行政区边界；放大至 `zoom >= 6` 按需加载 OpenFreeMap 轻量细节底图并显示中心城区名，隐藏商业 POI 与杂乱路名。
+
+## 本地开发与同步
 
 ```bash
 npm install
-npm run dev        # 本地开发
-npm run build      # 类型检查 + 打包
-npm run lint       # oxlint
-npm run data:china # 重新生成中国市级边界数据（需要联网，平时不用跑）
-npm run data:japan # 重新生成日本都道府县边界数据（同上）
-npm run data:us    # 重新生成美国州级边界数据（同上）
+cp .env.example .env.local   # 填入 NOTION_TOKEN（只读权限即可）
+npm run sync                 # 从 Notion 只读同步，生成 public/data/footprints.json
+npm run dev                  # 本地预览
+npm run build                # 类型检查 + 打包
+npm run lint                 # oxlint
 ```
 
-## 功能
+## GitHub Pages 自动部署配置
 
-- 世界地图：Natural Earth 投影、太平洋居中；悬停显示中文国名，可缩放拖拽。
-- 世界地图：点击任何国家即标记「去过」，再点一次取消。左上角「精细地图」下方可进入中国 / 日本 / 美国的精细地图。
-- 精细地图：中国精确到市级行政区，省界比市界更粗，右下角有南海诸岛附图；日本精确到都道府县，右下角有南西诸岛附图（冲绳与奄美）；美国精确到州（含哥伦比亚特区），阿拉斯加与夏威夷按 Albers USA 投影的惯例缩放后放在左下角。附图不遮挡主图要素，放大主图时淡出；附图里的单元同样可以悬停和标记（冲绳、奄美、三沙只出现在附图里，就在附图中点击）。`‹ 世界地图` 按钮或 Esc 返回。
-- 记录足迹：点击即标记，再点一次取消，去过的单元显示为蓝色，悬停提示会说明这一下点下去会发生什么。在精细地图里标记一个单元时，它所属的国家也会在世界地图上点亮；反过来在世界地图上取消一个国家只是让它变灰，不会清空已标记的单元。记录保存在浏览器 localStorage（键 `footprint.visited.v3`，旧的 v1 / v2 会自动迁移，其中国家由已去过的单元推导补齐）。
-- 保存图片：右上角「保存图片」把当前这张地图（世界地图或正在看的精细地图）连同去过的标记保存为 PNG（3200px 宽，文件名如 `足迹-中国地图-2026-09-28.png`）。导出的总是完整地图，不受当前缩放平移影响，附图一并保留。
-- 新增国家：先在 `src/geo/types.ts` 的 `DetailCountryId` 里加上新国家 id，再在 `src/data/detailMaps.ts` 的注册表里加一项（该国在世界地图上的要素 key、数据加载、量词等），并提供对应的 `buildXxx` 模型与数据生成脚本。
+推送到 `main`、**每 30 分钟定时检查**（仅当 Notion 足迹数据与线上相比发生变化时才触发构建部署），或在 GitHub Actions 页面点击 **Run workflow** 时都会自动同步并发布到 <https://zengjianhao.github.io/Footprint/>。
 
-## 技术栈
+只需在 GitHub 仓库的 **Settings → Secrets and variables → Actions** 中配置一个 Secret：
+- `NOTION_TOKEN`：Notion Internal Integration Token（开启 Read content 权限，并在 Notion 中连接到 `Map` 与 `POI` 两张表）
 
-- Vite + React 19 + TypeScript
-- d3-geo（投影）、d3-zoom / d3-selection（缩放拖拽）、topojson-client
-- 世界地图数据：world-atlas `countries-50m.json`（作为独立静态资源按需加载）
-- 中文国名：i18n-iso-countries，仅注册 zh 语言包
+## 地理数据与许可
 
-## 数据
-
-### 中国市级边界 `src/data/china/china-cities.json`
-
-由 `scripts/build-china-data.mjs` 生成，来源为阿里云 [DataV.GeoAtlas](https://datav.aliyun.com/portal/school/atlas/area_selector)（底层为高德 / 民政部行政区划数据）。生成规则：
-
-- 各省 `{adcode}_full.json` 给出市级单元（含省直辖县级行政区），共 370 个单元
-- 直辖市、港澳台没有市级层（台湾无子级数据），各作为一个单元
-- 十段线单独保留；多边形按 d3-geo 的球面约定重绕（外环顺时针）
-- TopoJSON 化后按球面三角形面积简化并重新量化，约 950 KB（gzip 320 KB），只在进入中国地图时加载
-
-### 日本都道府县 `src/data/japan/japan-prefectures.json`
-
-由 `scripts/build-japan-data.mjs` 生成，来源为 [dataofjapan/land](https://github.com/dataofjapan/land) 的 `japan.topojson`，该文件由国土地理院「地球地図日本」的 Shapefile 转换而来（出典：地球地図日本（国土地理院））。47 个都道府县各为一个单元，key 为 ISO 3166-2 代码；附加中文名、日文名与所属地方。数据中北海道含北方四岛、东京含伊豆与小笠原群岛，按原样保留；主图只显示本土范围，冲绳与奄美在附图中，远岛不显示。约 320 KB（gzip 67 KB）。
-
-### 美国州级 `src/data/us/us-states.json`
-
-由 `scripts/build-us-data.mjs` 生成，来源为 [us-atlas](https://github.com/topojson/us-atlas) 的 `states-10m.json`，由美国人口普查局的 cartographic boundary 文件转换而来（公有领域）。50 个州 + 哥伦比亚特区各为一个单元，key 为 ISO 3166-2 代码；附加中文名、USPS 缩写与人口普查局四大区域。波多黎各等海外领地不在 Albers USA 投影范围内，已排除。约 112 KB（gzip 37 KB）。
-
-三份生成好的文件都已提交进仓库，运行时不依赖外部服务。
-
-## 目录
-
-```
-scripts/     数据生成脚本
-src/data     数据加载（cachedLoader / useAsync）、精细地图注册表 detailMaps.ts、生成的数据文件
-src/geo      地理模型：类型、投影、附图布局、buildWorld / buildChina / buildJapan / buildUs
-src/map      地图组件：GeoMap（通用）、WorldMap、DetailMap、MapInset、Tooltip、useZoom、SaveImageButton / saveMapImage（导出 PNG）
-src/state    足迹记录（useVisited + localStorage 读写）
-src/styles   全局样式与颜色变量
-```
-
-## 部署
-
-推送到 `main` 后由 GitHub Actions 自动构建并发布到 GitHub Pages：
-<https://zengjianhao.github.io/Footprint/>。
-
-站点在仓库名子路径下，因此构建时由 CI 传入 `BASE_PATH`（见 `.github/workflows/deploy.yml`），
-`vite.config.ts` 据此设置 `base`；本地开发与 `npm run preview` 仍用根路径，无需额外配置。
-
-## 许可
-
-代码以 [MIT](LICENSE) 许可发布。`src/data/` 下的地图数据来自第三方，各自遵循其原始许可，
-使用或再分发时请保留上面「数据」一节中的出处说明；其中日本数据（地球地図日本，国土地理院）
-非营利使用需注明出处，营利使用还需向著作权人报备。
+代码以 [MIT](LICENSE) 许可发布。`src/data/` 下的行政区划边界数据来自阿里云 DataV.GeoAtlas（中国市级）、国土地理院「地球地図日本」（日本都道府县）、us-atlas（美国州级）与 world-atlas（世界国家）；星图底图瓦片由 [OpenFreeMap](https://openfreemap.org) / © OpenStreetMap contributors 提供。

@@ -3,7 +3,6 @@ import type { GeoPath, GeoPermissibleObjects, GeoProjection } from 'd3-geo'
 import type { Feature, Geometry, MultiLineString, Polygon } from 'geojson'
 import type { InsetModel } from './types'
 
-/** 要在附图里绘制的一个单元：key 与主图一致 */
 export interface InsetLand {
   key: string
   feature: Feature
@@ -16,7 +15,6 @@ export interface LonLatBounds {
   north: number
 }
 
-/** 附图在 viewBox 中的尺寸、到主图边缘的边距、内边距，以及与主图要素之间的最小间隔 */
 export interface InsetSize {
   width: number
   height: number
@@ -28,13 +26,11 @@ export interface InsetSize {
 export interface InsetLayout {
   x: number
   y: number
-  /** 为容纳附图而可能向南扩展后的主图高度 */
   height: number
 }
 
 type Bounds = [[number, number], [number, number]]
 
-/** 经纬度矩形 → 多边形。注意 d3 的球面多边形要求外环顺时针，逆时针会被当成范围之外的整个地球 */
 export function boundsPolygon(b: LonLatBounds): Polygon {
   return {
     type: 'Polygon',
@@ -50,7 +46,6 @@ export function boundsPolygon(b: LonLatBounds): Polygon {
   }
 }
 
-/** 要素的经纬度外接框是否与范围相交 */
 export function intersectsBounds(feature: Feature, b: LonLatBounds): boolean {
   const [[west, south], [east, north]] = geoBounds(feature)
   return east >= b.west && west <= b.east && north >= b.south && south <= b.north
@@ -64,11 +59,6 @@ export function polygonsOf(geometry: Geometry): Polygon[] {
   return []
 }
 
-/**
- * 决定附图位置与主图高度：附图贴主图右下角，但不能盖住主图上落在同一列的任何可见多边形
- * （整体在主图之外的多边形不算，如东京的小笠原群岛）；装饰要素（如十段线）允许被整体盖住，
- * 但不能被切成半截。不足的高度向南扩展主图，与出版地图的版式一致。
- */
 export function layoutInset(
   path: GeoPath,
   features: readonly Feature[],
@@ -102,18 +92,15 @@ export function layoutInset(
 }
 
 export interface InsetContentSpec {
-  /** 未拟合的投影，会在此拟合到 region */
   projection: GeoProjection
   region: LonLatBounds
   size: InsetSize
   label: string
-  /** 要绘制的单元（已按范围筛过），超出附图的部分由裁剪去掉 */
   land: readonly InsetLand[]
   borders: MultiLineString | null
   decoration?: GeoPermissibleObjects
 }
 
-/** 用附图自己的投影把内容投到附图局部坐标 */
 export function buildInsetContent(spec: InsetContentSpec, layout: InsetLayout): InsetModel {
   const { width, height, padding } = spec.size
   const projection = spec.projection.fitExtent(

@@ -8,6 +8,7 @@
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
+    "sync": "node scripts/sync-notion.mjs",
     "data:china": "node scripts/build-china-data.mjs",
     "data:japan": "node scripts/build-japan-data.mjs",
     "data:us": "node scripts/build-us-data.mjs"
@@ -17,6 +18,7 @@
     "d3-selection": "^3.0.0",
     "d3-zoom": "^3.0.0",
     "i18n-iso-countries": "^7.14.0",
+    "maplibre-gl": "^6.23.1",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
     "topojson-client": "^3.1.0",

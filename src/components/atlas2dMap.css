@@ -1,0 +1,318 @@
+.atlas-2d {
+  position: absolute;
+  inset: 0;
+  padding-left: var(--rail-inset);
+  background-color: #060b14;
+  background-image:
+    radial-gradient(ellipse at 56% 46%, rgba(147, 197, 253, 0.055) 0%, rgba(6, 11, 20, 0) 64%),
+    linear-gradient(rgba(186, 222, 255, 0.028) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(186, 222, 255, 0.028) 1px, transparent 1px);
+  background-size:
+    100% 100%,
+    56px 56px,
+    56px 56px;
+  overflow: hidden;
+  transition: padding-left 340ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.atlas-2d__svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.atlas-2d__svg:active {
+  cursor: grabbing;
+}
+
+/* ==================== 极简顶栏（随悬浮侧栏平滑避让） ==================== */
+.atlas-topbar {
+  position: absolute;
+  top: 0;
+  left: var(--rail-inset);
+  right: 0;
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 26px 14px;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(6, 11, 20, 0.88) 0%, rgba(6, 11, 20, 0) 100%);
+  transition: left 340ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.atlas-topbar__back {
+  pointer-events: auto;
+  appearance: none;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  padding: 5px 10px 5px 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  cursor: pointer;
+  transition:
+    color 140ms ease,
+    background-color 140ms ease,
+    border-color 140ms ease;
+}
+
+.atlas-topbar__back:hover {
+  color: var(--ink-primary);
+  background: rgba(186, 222, 255, 0.06);
+  border-color: rgba(186, 222, 255, 0.12);
+}
+
+.atlas-topbar__meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.atlas-topbar__kicker {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  color: var(--accent-bright);
+}
+
+.atlas-topbar__dot {
+  color: var(--ink-muted);
+}
+
+.atlas-topbar__summary {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==================== 地图几何与冰白铂金材质 ==================== */
+.atlas-unit {
+  fill: #131b2a;
+  stroke: none;
+  cursor: pointer;
+  transition: fill 130ms ease;
+}
+
+.atlas-unit:hover {
+  fill: #1d2940;
+}
+
+.atlas-unit.is-focused {
+  fill: #24334e;
+}
+
+.atlas-unit.is-visited {
+  fill: #d4e3f6;
+}
+
+.atlas-unit.is-visited:hover,
+.atlas-unit.is-visited.is-focused {
+  fill: #f0f7ff;
+}
+
+.atlas-borders {
+  fill: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+
+.atlas-borders--minor {
+  stroke: #060b14;
+  stroke-width: 0.72;
+}
+
+.atlas-borders--major {
+  stroke: rgba(186, 222, 255, 0.34);
+  stroke-width: 1.1;
+}
+
+.atlas-decoration {
+  fill: rgba(186, 222, 255, 0.44);
+  stroke: rgba(186, 222, 255, 0.44);
+  stroke-width: 0.9;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.atlas-hover-outline {
+  fill: none;
+  stroke: rgba(224, 242, 254, 0.92);
+  stroke-width: 1.25;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.atlas-inset {
+  transition: opacity 200ms ease;
+}
+
+.atlas-2d__svg--zoomed .atlas-inset {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.atlas-inset__frame {
+  fill: rgba(7, 13, 24, 0.92);
+  stroke: rgba(186, 222, 255, 0.16);
+  stroke-width: 1;
+}
+
+.atlas-inset__hit {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 6;
+  stroke-linejoin: round;
+  cursor: pointer;
+}
+
+.atlas-inset__borders {
+  fill: none;
+  stroke: rgba(186, 222, 255, 0.36);
+  stroke-width: 0.85;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.atlas-inset__label {
+  font-size: 10px;
+  fill: rgba(159, 176, 199, 0.78);
+  pointer-events: none;
+  letter-spacing: 0.04em;
+}
+
+.atlas-2d__state {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--ink-tertiary);
+  pointer-events: none;
+}
+
+.atlas-2d__state.is-error {
+  color: #f87171;
+}
+
+.atlas-tooltip {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 20;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border-radius: 11px;
+  background: var(--tooltip-bg);
+  color: var(--tooltip-fg);
+  border: 1px solid var(--obsidian-rim);
+  box-shadow:
+    inset 0 1px 0 rgba(224, 242, 254, 0.14),
+    0 12px 28px -8px rgba(0, 0, 0, 0.82);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  white-space: nowrap;
+  will-change: transform;
+}
+
+.atlas-tooltip__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.42);
+  flex-shrink: 0;
+}
+
+.atlas-tooltip__dot.is-visited {
+  background: var(--accent-bright);
+  box-shadow: 0 0 8px var(--accent-glow);
+}
+
+.atlas-tooltip__name {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--ink-primary);
+}
+
+.atlas-tooltip__meta {
+  font-size: 11px;
+  color: var(--ink-secondary);
+  margin-top: 1px;
+}
+
+.atlas-dock {
+  position: absolute;
+  right: 20px;
+  bottom: 24px;
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.atlas-export-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--hud-border);
+  background: var(--hud-bg);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  box-shadow:
+    inset 0 1px 0 rgba(224, 242, 254, 0.14),
+    var(--hud-shadow);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  cursor: pointer;
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease,
+    opacity 140ms ease,
+    transform 100ms ease;
+}
+
+.atlas-export-btn:hover:not(:disabled) {
+  background: var(--hud-bg-hover);
+  border-color: var(--accent-border);
+}
+
+.atlas-export-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.atlas-export-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .atlas-2d,
+  .atlas-topbar {
+    transition: none;
+  }
+}

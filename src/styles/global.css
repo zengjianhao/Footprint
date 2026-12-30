@@ -1,25 +1,129 @@
-:root {
-  --map-bg: #f3f5f7;
-  --land: #d5dbe3;
-  --land-hover: #b9c3cf;
-  --border: #ffffff;
-  --border-major: #7d8899;
-  --hover-outline: #1f2937;
-  --visited: #457b9d;
-  --visited-hover: #457b9d;
-  --tooltip-bg: #111827;
-  --tooltip-fg: #ffffff;
-  --text: #4b5563;
-  --panel-bg: #ffffff;
-  --panel-border: #d1d5db;
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url('../assets/fonts/space-grotesk-latin-ext.woff2') format('woff2');
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F,
+    U+A720-A7FF;
+}
 
-  font-family:
-    system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Hiragino Sans GB',
-    'Microsoft YaHei', sans-serif;
-  color: var(--text);
-  background: var(--map-bg);
-  color-scheme: light;
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url('../assets/fonts/space-grotesk-latin.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('../assets/fonts/plus-jakarta-sans-latin-ext.woff2') format('woff2');
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F,
+    U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('../assets/fonts/plus-jakarta-sans-latin.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('../assets/fonts/jetbrains-mono-latin-ext.woff2') format('woff2');
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F,
+    U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('../assets/fonts/jetbrains-mono-latin.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  color-scheme: dark;
+
+  /* Spatial Obsidian Palette */
+  --abyss: #000000;
+  --ocean-deep: #070d18;
+  --obsidian-glass: rgba(9, 13, 22, 0.72);
+  --obsidian-glass-strong: rgba(11, 16, 27, 0.86);
+  --obsidian-elevated: rgba(16, 23, 38, 0.88);
+  --obsidian-rim: rgba(186, 222, 255, 0.13);
+  --obsidian-rim-bright: rgba(224, 242, 254, 0.22);
+  --obsidian-hairline: rgba(186, 222, 255, 0.08);
+  --obsidian-shadow: 0 24px 64px -18px rgba(0, 0, 0, 0.9);
+
+  /* Accent: Atmospheric Ice Platinum */
+  --accent: #93c5fd;
+  --accent-bright: #e0f2fe;
+  --accent-ink: #f4f8fc;
+  --accent-soft: rgba(147, 197, 253, 0.13);
+  --accent-border: rgba(186, 222, 255, 0.28);
+  --accent-glow: rgba(147, 197, 253, 0.34);
+
+  /* Four-tier Cool-Tinted Ink Hierarchy */
+  --ink-primary: #f4f8fc;
+  --ink-secondary: #9fb0c7;
+  --ink-tertiary: #64768f;
+  --ink-muted: #425066;
+
+  /* Interactive & HUD Surfaces */
+  --hud-bg: rgba(10, 15, 25, 0.78);
+  --hud-bg-hover: rgba(19, 28, 44, 0.9);
+  --hud-border: rgba(186, 222, 255, 0.13);
+  --hud-shadow: 0 12px 34px -8px rgba(0, 0, 0, 0.76);
+  --item-hover: rgba(186, 222, 255, 0.07);
+  --item-active: rgba(147, 197, 253, 0.13);
+  --divider: rgba(186, 222, 255, 0.08);
+  --tooltip-bg: rgba(9, 14, 24, 0.92);
+  --tooltip-fg: #f4f8fc;
+
+  /* Typography */
+  --font-display:
+    'Space Grotesk', 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif;
+  --font-sans:
+    'Plus Jakarta Sans', 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'PingFang SC',
+    'Hiragino Sans GB', 'Helvetica Neue', 'Microsoft YaHei', sans-serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Layout Inset (Floating Rail Width + Gutter) */
+  --rail-width: 332px;
+  --rail-gutter: 16px;
+  --rail-inset: 348px;
+
+  font-family: var(--font-sans);
+  color: var(--ink-secondary);
+  background: var(--abyss);
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 *,
@@ -28,11 +132,22 @@
   box-sizing: border-box;
 }
 
+::selection {
+  background: rgba(147, 197, 253, 0.24);
+  color: #f4f8fc;
+}
+
+:focus-visible {
+  outline: 2px solid rgba(147, 197, 253, 0.6);
+  outline-offset: 2px;
+}
+
 html,
 body,
 #root {
   margin: 0;
   height: 100%;
+  background: var(--abyss);
 }
 
 body {
@@ -42,72 +157,62 @@ body {
 .app {
   position: fixed;
   inset: 0;
+  background: var(--abyss);
+  color: var(--ink-secondary);
 }
 
-.map-status {
+.app.is-sidebar-collapsed {
+  --rail-inset: 0px;
+}
+
+@media (max-width: 820px) {
+  .app {
+    --rail-inset: 0px;
+  }
+}
+
+.map-stage {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: var(--abyss);
+}
+
+.stage-layer {
   position: absolute;
   inset: 0;
-  display: grid;
-  place-items: center;
-  font-size: 14px;
+  transition:
+    opacity 320ms cubic-bezier(0.23, 1, 0.32, 1),
+    transform 360ms cubic-bezier(0.23, 1, 0.32, 1),
+    visibility 320ms;
 }
 
-/* 顶部导航：返回上一级地图 */
-.nav {
-  position: fixed;
-  top: 16px;
-  left: 16px;
-  z-index: 5;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-  /* 窄屏上换行，不伸到右上角的 .map-actions 下面；160px 按其中最宽的「保存失败，重试」留出 */
-  max-width: calc(100% - 160px);
+.stage-layer--globe.is-dimmed {
+  opacity: 0;
+  transform: scale(1.018);
+  visibility: hidden;
+  pointer-events: none;
 }
 
-/* 世界地图的精细地图入口：标题在上，各国入口在下方竖排 */
-.nav--stacked {
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 8px;
+.stage-layer--atlas {
+  animation: atlas-stage-in 280ms cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-.nav__button {
-  appearance: none;
-  border: 1px solid var(--panel-border);
-  border-radius: 999px;
-  background: var(--panel-bg);
-  padding: 6px 12px;
-  font: inherit;
-  font-size: 13px;
-  color: #1f2937;
-  cursor: pointer;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+@keyframes atlas-stage-in {
+  from {
+    opacity: 0;
+    transform: scale(0.982);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
 
-.nav__button:hover {
-  background: #f9fafb;
-}
-
-.nav__button:disabled {
-  cursor: progress;
-  opacity: 0.6;
-}
-
-.nav__current {
-  font-size: 13px;
-}
-
-.nav__count {
-  font-size: 12px;
-  opacity: 0.8;
-}
-
-/* 右上角的地图操作：保存图片 */
-.map-actions {
-  position: fixed;
-  top: 16px;
-  right: 16px;
-  z-index: 5;
+@media (prefers-reduced-motion: reduce) {
+  .stage-layer,
+  .stage-layer--atlas {
+    transition: none;
+    animation: none;
+  }
 }
